@@ -8,7 +8,7 @@ public class Item
     public long ItemNumber { get; set; }
     public string ItemDescription { get; set; } = "";
     public decimal ItemPrice { get; set; }
-    public int ItemQuantity { get; set; }
+    public int PurchaseQuantity { get; set; }
     public int ItemStock { get; set; }
     public string ItemPurchaseDate { get; set; } = "";
     public string StorageLocation { get; set; } = "";
@@ -18,7 +18,7 @@ public class Item
     {
         return $"Item Name: {ItemName} | Item Number: {ItemNumber:D9}\n\"" +
                $"Description: {ItemDescription} | Price: ${ItemPrice}\n" +
-               $"Quantity: {ItemQuantity} | Stock: {ItemStock}\n" +
+               $"Purchase Quantity: {PurchaseQuantity} | Stock: {ItemStock}\n" +
                $"Purchase Date: {ItemPurchaseDate}\n" +
                $"Storage: {StorageLocation} | Sourced From: {SourcingLocation}";
     }

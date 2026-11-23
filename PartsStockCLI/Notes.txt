@@ -492,3 +492,10 @@ How the location/sublocation is formatted in json needs cleaned up
 11/19/2026-
 
 I've adapted some of the existing logic to use a 9 digit item number and added number persistence between closes. 
+
+11/23/2026-
+
+Today I've worked on adding an item delete feature to the main menu using the inventoyservice model. Small wins are still
+wins, progress is progress!
+
+I've also done the same to add a DecreaseStock feature, and added an option for that in the main menu. 

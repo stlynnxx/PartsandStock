@@ -31,10 +31,10 @@ public sealed class InventoryServiceTests : IDisposable
         var inventory = new InventoryService(_path);
         var item = inventory.Create(NewItem("Old name"));
         item.ItemName = "Updated name";
-        item.ItemQuantity = 12;
+        item.PurchaseQuantity = 12;
         Assert.True(inventory.Update(item));
         Assert.Equal("Updated name", inventory.GetByNumber(item.ItemNumber)?.ItemName);
-        Assert.Equal(12, inventory.GetByNumber(item.ItemNumber)?.ItemQuantity);
+        Assert.Equal(12, inventory.GetByNumber(item.ItemNumber)?.PurchaseQuantity);
         var missing = NewItem("Missing");
         missing.ItemNumber = 999;
         Assert.False(inventory.Update(missing));
@@ -94,7 +94,7 @@ public sealed class InventoryServiceTests : IDisposable
     private static Item NewItem(string name) => new()
     {
         ItemName = name, ItemDescription = "Test item", ItemPrice = 1.25m,
-        ItemQuantity = 1, ItemPurchaseDate = "2026-01-01"
+        PurchaseQuantity = 1, ItemPurchaseDate = "2026-01-01"
     };
     public void Dispose() { if (Directory.Exists(_directory)) Directory.Delete(_directory, true); }
 }
