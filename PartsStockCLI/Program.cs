@@ -35,7 +35,8 @@ namespace PartsStockCLI
                 Console.WriteLine("2) Item Search");
                 Console.WriteLine("3) Sourcing");
                 Console.WriteLine("4) Storage Location Setup");
-                Console.WriteLine("5) Exit");
+                Console.WriteLine("5) Delete Inventory Item");
+                Console.WriteLine("6) Exit");
                 Console.WriteLine("------------------------");
                 input = Convert.ToInt32(Console.ReadLine());
                 return input;
@@ -47,6 +48,7 @@ namespace PartsStockCLI
                 AddItem add = new AddItem();
                 Sourcing sourcing = new Sourcing();
                 ItemSearch search = new ItemSearch();
+                DeleteItem delete = new  DeleteItem();
                 int ret = 0;
                 switch (navChoice)
                 {
@@ -54,7 +56,8 @@ namespace PartsStockCLI
                     case 2: ret = search.Menu(); break;
                     case 3: ret = sourcing.Main(); break;
                     case 4: ret = storageLocations.StorageMain(); break;
-                    case 5:
+                    case 5: ret = delete.Delete(); break;
+                    case 6:
                         Console.Clear();
                         Console.WriteLine("Come back soon!");
                         System.Environment.Exit(0);
