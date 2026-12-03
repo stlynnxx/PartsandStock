@@ -499,3 +499,6 @@ Today I've worked on adding an item delete feature to the main menu using the in
 wins, progress is progress!
 
 I've also done the same to add a DecreaseStock feature, and added an option for that in the main menu. 
+
+
+

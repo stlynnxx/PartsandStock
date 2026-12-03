@@ -8,6 +8,7 @@ public class StorageLocations
 {
     private static readonly string Path_ = JsonStore.DocumentsPath("StorageLocations.json");
     private static readonly string ItemsPath_ = JsonStore.DocumentsPath("ItemList.json");
+    private static readonly StorageLocationService sService = new StorageLocationService(Path_);
 
     // ---------- Entry point ----------
 
@@ -57,7 +58,7 @@ public class StorageLocations
 
     private static void PrintAll()
     {
-        List<StorageLocation> locs = JsonStore.Load<StorageLocation>(Path_);
+        IReadOnlyList<StorageLocation> locs = sService.GetAll();
         if (locs.Count == 0)
         {
             Console.WriteLine("No storage locations defined.");
