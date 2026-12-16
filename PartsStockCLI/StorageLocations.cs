@@ -2,18 +2,42 @@ using System.Text;
 
 namespace PartsStockCLI;
 
-/// <summary>
-/// Manages the hierarchy of physical storage locations (rooms, shelves, bins)
-/// and cross-references which items live where.
-/// </summary>
+
 public class StorageLocations
 {
     private static readonly string Path_ = JsonStore.DocumentsPath("StorageLocations.json");
     private static readonly string ItemsPath_ = JsonStore.DocumentsPath("ItemList.json");
     private static readonly StorageLocationService sService = new StorageLocationService(Path_);
+    private readonly InventoryService iService;
+    public StorageLocations()
+    {
+        iService = new InventoryService(ItemsPath_);
+    }
+    
+    
 
-    // ---------- Entry point ----------
+    private void ViewItemsByStorageLocation()
+    {
+        string locationName = Read.RequiredText(
+            "Enter storage location name: ").Trim();
 
+        IReadOnlyList<Item> items =
+            iService.SearchByStorageLocation(locationName);
+
+        if (items.Count == 0)
+        {
+            Console.WriteLine($"No items found at location '{locationName}'.");
+            return;
+        }
+
+        Console.WriteLine($"\n=== Items at '{locationName}' ({items.Count}) ===\n");
+
+        foreach (Item item in items)
+        {
+            Console.WriteLine(item);
+            Console.WriteLine("--------");
+        }
+    }
     public int StorageMain()
     {
         Console.Clear();
@@ -29,7 +53,7 @@ public class StorageLocations
         {
             case "1": LoadLocationMenu(); break;
             case "2": Console.WriteLine("Not implemented yet."); break;
-            case "3": CreateLocation(); break;
+            case "3": sService.Create(); break;
             case "4": ViewItemsByStorageLocation(); break;
             case "5": return 1;
             default: Console.WriteLine("Invalid input."); break;
@@ -40,13 +64,13 @@ public class StorageLocations
 
     // ---------- Load / browse ----------
 
+    
     private static void LoadLocationMenu()
     {
         Console.Clear();
         Console.WriteLine("Load Storage Location");
         Console.WriteLine("  1) List All Storage Locations");
         Console.WriteLine("  2) Search by Location Name");
-        Console.WriteLine("  3) Create Storage Location");
         Console.WriteLine("  X) ");
 
         string choice = Read.Text("Choice: ").Trim();
@@ -61,7 +85,6 @@ public class StorageLocations
                     sService.SearchByName(locationName);
                 }
                 break;
-            case "3": sService.
             case "X": return;
             default: Console.WriteLine("Invalid input."); break;
         }
